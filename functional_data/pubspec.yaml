@@ -4,8 +4,10 @@ description: >-
   Annotations and helpers for lenses for code generated with the `function_data_generator` package.
 homepage: https://github.com/spkersten/dart_functional_data
 
+resolution: workspace
+
 environment:
-  sdk: '>=2.19.0 <4.0.0'
+  sdk: '>=3.5.0 <4.0.0'
 
 dependencies:
   meta: ^1.3.0

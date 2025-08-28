@@ -1,6 +1,24 @@
 name: functional_data_workspace
 
+workspace:
+  - functional_data
+  - functional_data_generator
+  - example
+
 environment:
-  sdk: '>=2.19.0 <3.0.0'
+  sdk: '>=3.5.0 <4.0.0'
 dev_dependencies:
-  melos: ^5.3.0
+  melos: ^7.0.0
+
+melos:
+  scripts:
+    get: melos exec -- dart pub get
+
+    generate:dart:
+      description: Build all generated files for Dart packages in this project.
+      steps:
+        - melos exec -c 1 --depends-on="build_runner" --no-flutter -- "dart run build_runner build --delete-conflicting-outputs"
+        - melos exec dart format --line-length 120 .
+
+    format120:
+      run: melos exec dart format --line-length 120 .
